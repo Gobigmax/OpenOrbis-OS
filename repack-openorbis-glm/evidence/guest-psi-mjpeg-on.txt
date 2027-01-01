@@ -1,0 +1,3 @@
+some avg10=65.15 avg60=53.10 avg300=44.45 total=3931065222
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+ 10:09:17 up  2:18,  2 users,  load average: 4.03, 3.68, 3.58

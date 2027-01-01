@@ -1,0 +1,20 @@
+Name:	qemu-system-x86
+State:	S (sleeping)
+Pid:	2367
+PPid:	2364
+VmSize:	 7452032 kB
+VmRSS:	 3839628 kB
+Threads:	4
+utime_ticks=953708 stime_ticks=7640 num_threads=4 starttime_ticks=230296
+clk_tck=100
+55f61829f000-7ffe2f9d2000 ---p 00000000 00:00 0                          [rollup]
+Rss:             3840028 kB
+Pss:             3838058 kB
+Pss_Anon:        3814924 kB
+Pss_File:          23054 kB
+Pss_Shmem:            80 kB
+Shared_Clean:       2340 kB
+Shared_Dirty:          0 kB
+fd_count=14
+  PID  PPID %CPU   RSS     ELAPSED STAT WCHAN                COMMAND
+ 2367  2364  192 3839628  01:23:02 Sl   -                    qemu-system-x86

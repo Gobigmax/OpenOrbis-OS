@@ -1,0 +1,3 @@
+utime_ticks_now=1627063 stime_ticks_now=10743
+first sample: utime=953708 stime=7640 (captured 2027-01-01 17:13:13)
+second sample: 18:11:15

@@ -1,0 +1,5 @@
+some avg10=42.48 avg60=46.75 avg300=44.24 total=3956117836
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+ 10:10:15 up  2:19,  2 users,  load average: 4.31, 3.83, 3.64
+               total        used        free      shared  buff/cache   available
+Mem:            5195        1257        2936         206        1423        3937

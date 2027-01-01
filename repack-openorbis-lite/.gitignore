@@ -1,0 +1,18 @@
+# Never commit images, binaries, or secrets (text-only pack)
+*.iso
+*.img
+*.qcow2
+*.vhd
+*.pkg
+*.fpkg
+*.sprx
+*.pup
+rp.token
+*.pin
+*.key
+*.pem
+*.ppm
+__pycache__/
+*.pyc
+run-shots/
+screenshots/

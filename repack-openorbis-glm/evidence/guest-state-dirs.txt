@@ -1,0 +1,19 @@
+6446.55 239.67
+total 8
+drwxr-xr-x 1 openps4 openps4 280 Jan  1 09:22 .
+drwxr-xr-x 1 root    root    140 Jan  1 07:51 ..
+drwxr-xr-x 2 openps4 openps4   3 Dec  5 21:47 captures
+drwxr-xr-x 2 root    root     40 Jan  1 07:51 dlc
+drwxr-xr-x 2 openps4 openps4   40 Jan  1 07:51 downloads
+-rw-r--r-- 1 root    root      2 Jan  1 07:51 downloads.json
+drwxr-xr-x 1 openps4 openps4  18 Jan  1 09:22 .emulator-check
+-rw-r--r-- 1 openps4 openps4    3 Dec  5 21:47 games
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 media
+-rw-r--r-- 1 openps4 openps4   3 Dec  5 21:47 music
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 packages
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 saves
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 shell-cache
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 shell-data
+-rwr--r-- 1 root    root    360 Jan  1 07:51 shell-profile
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 themes
+-rw-r--r-- 1 root    root    40 Jan  1 07:51 trophies

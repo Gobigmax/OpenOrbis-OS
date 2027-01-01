@@ -1,0 +1,6 @@
+%CPU     TIME COMMAND
+ 137 00:00:00 ps
+ 130 03:01:03 chromium
+25.6 00:35:34 chromium
+16.6 00:00:00 head
+10.3 00:14:16 chromium

@@ -1,0 +1,12 @@
+# bad-escape position regression (measured positions from both boots)
+url,len,position,position-len
+https://example.com,19,311,292
+http://example.com,18,310,292
+https://nip.io,14,306,292
+https://news.ycombinator.com,28,320,292
+https://en.wikipedia.org/wiki/PlayStation_4,43,334,291
+http://10.0.2.2:8199/clean.html,31,322,291
+http://10.0.2.2:8199/esc.html,29,320,291
+fit: position = 0.9654*len + 292.6, r=0.99984 (7 points, both boots)
+bridge ps4-browser-bridge.js: 19,861 bytes, first literal \x escape at offset 222
+constant 291 = injection-template prefix (~69 chars incl URL-bearing attr) + 222

@@ -1,0 +1,2 @@
+mjpeg stream client (100 s window): 116 complete JPEG frames = 1.16 fps (capture file 544,040 bytes)
+prior committed evidence: 1.05 fps nominal, 0.53 fps deep-congestion (glm pack FINDINGS.md section 3)

@@ -1,0 +1,56 @@
+#!/bin/sh
+# 99openorbis-hotfix v4 — OpenOrbis-OS v1.0.6 browser-proxy hotfix
+# Runs from scripts/init-bottom (unconditional pre-switch_root phase;
+# scripts/local-bottom is skipped in successful live boots).
+# The wizard-complete profile tree (hotfix/profile-tree/) is OPTIONAL and
+# intentionally NOT published: it carries per-boot pairing state. Without it
+# the hook just logs "profile tree missing" and the boot presents the normal
+# setup wizard (drive it per AGENT_BOOTSTRAP §4-5).
+rootmnt="${rootmnt:-/root}"
+
+LOG() {
+    echo "openorbis-hotfix: $*" > /dev/ttyS0 2>/dev/null
+    echo "openorbis-hotfix: $*"
+}
+
+echo "hotfix-hook-ran $(date)" > "${rootmnt}/hotfix-marker.txt" 2>/dev/null
+LOG "hook started (rootmnt=${rootmnt})"
+
+if [ -f /hotfix/openps4d-fixed ] && [ -f "${rootmnt}/opt/ps4os/host/openps4d" ]; then
+    cp "${rootmnt}/opt/ps4os/host/openps4d" "${rootmnt}/opt/ps4os/host/openps4d.orig"
+    cp /hotfix/openps4d-fixed "${rootmnt}/opt/ps4os/host/openps4d"
+    chmod 755 "${rootmnt}/opt/ps4os/host/openps4d"
+    if cmp -s /hotfix/openps4d-fixed "${rootmnt}/opt/ps4os/host/openps4d"; then
+        LOG "entry patch VERIFIED (orig kept at openps4d.orig)"
+    else
+        LOG "entry patch COPY FAILED"
+    fi
+else
+    LOG "entry patch SKIPPED: payload or target missing"
+fi
+
+SC="${rootmnt}/usr/lib/python3.13/sitecustomize.py"
+if [ -f /hotfix/sitecustomize-shim.py ] && [ -f "$SC" ]; then
+    if grep -q "openorbis-hotfix-shim" "$SC"; then
+        LOG "sitecustomize already patched"
+    else
+        cat /hotfix/sitecustomize-shim.py >> "$SC"
+        rm -f "${rootmnt}/usr/lib/python3.13/__pycache__/sitecustomize.cpython-313.pyc"
+        grep -q "openorbis-hotfix-shim" "$SC" \
+            && LOG "sitecustomize shim APPENDED, pyc cache cleared" \
+            || LOG "sitecustomize append FAILED"
+    fi
+else
+    LOG "sitecustomize path missing (SC=$SC)"
+fi
+
+if [ -d /hotfix/profile-tree/shell-profile ]; then
+    mkdir -p "${rootmnt}/var/lib/ps4os"
+    rm -rf "${rootmnt}/var/lib/ps4os/shell-profile"
+    cp -a /hotfix/profile-tree/shell-profile "${rootmnt}/var/lib/ps4os/shell-profile"
+    chown -R 1000:1000 "${rootmnt}/var/lib/ps4os/shell-profile" 2>/dev/null
+    LOG "shell profile injected (wizard-complete state)"
+else
+    LOG "profile tree missing"
+fi
+LOG "hook complete"

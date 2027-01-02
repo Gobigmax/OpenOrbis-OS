@@ -1,0 +1,16 @@
+# /api/browser-proxy probes — fresh boot 2027-01-02 (verbatim responses, first 2 lines)
+--- https://example.com (len 19) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 311
+--- http://example.com (len 18) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 310
+--- https://nip.io (len 14) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 306
+--- https://news.ycombinator.com (len 28) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 320
+--- https://en.wikipedia.org/wiki/PlayStation_4 (len 43) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 334

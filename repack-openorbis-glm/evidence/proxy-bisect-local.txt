@@ -1,0 +1,9 @@
+# content-independence bisect — pages served from the SLIRP host (10.0.2.2:8199)
+--- CLEAN page (0 backslashes in content) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 322
+url: http://10.0.2.2:8199/clean.html (len 31)
+--- ESCAPE page (1 literal backslash-x27 in content) ---
+<h2 style="font-size:34px;font-weight:300;margin:0 0 18px">Cannot display the page.
+bad escape \x at position 320
+url: http://10.0.2.2:8199/esc.html (len 29)

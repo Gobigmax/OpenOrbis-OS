@@ -36,6 +36,26 @@ to read `/opt/ps4os/shell/{shell.js,index.html}` and extract `assets/PS4System-*
 sockets, SLIRP NIC with `hostfwd=tcp:127.0.0.1:4040-:4040`. First boot 10–15 min cold,
 4–5 min warm (page cache).
 
+## 3b. Boot with the browser-proxy fix (optional, reversible)
+The v1.0.6 web proxy fails on every external URL (`bad escape \x` — root cause + fix in
+BUG-NOTES.md). The fix ships as a **separate initrd**, built from the pristine ISO:
+
+```bash
+bash patch/build-hotfix-initrd.sh "$ISO" /tmp/hotfix-build2   # checksum-gated
+bash launch/launch-proxy-fixed.sh                             # direct kernel boot
+grep hotfix /tmp/prod-fixed.log   # expect: entry patch VERIFIED … hook complete
+```
+
+Two non-negotiable build rules (both found the hard way):
+1. The hook lives in **`scripts/init-bottom`** (unconditional). A `scripts/local-bottom`
+   hook silently never runs on a successful live boot.
+2. Repack the main archive **as uid 0** (`unshare --map-root-user` around the
+   `find | cpio -o | gzip`). A rootless repack records uid 1001 → kernel panic
+   `Attempted to kill init!`.
+The ISO is never modified — rollback is simply booting without `-kernel`/`-initrd`.
+Without the (unpublished, optional) wizard-complete profile tree the boot presents the
+normal setup wizard; drive it per §4-5.
+
 ## 4. Pair with openps4d (port 4040)
 ```bash
 python3 probe/daemon_ctl.py status          # {"isLiveUsb": true, "isVm": true} once the shell is up
@@ -81,11 +101,15 @@ Triangle ArrowUp/Down/Left/Right PSHome Share F1 F9`. Useful actions:
   (Xorg + Chromium stderr, including the `kmsro: driver missing` line).
 - The HMP monitor echoes with terminal escape noise; `probe/qemu_ctl.py` already strips it.
 - The serial console is silent in this live boot (`quiet splash`) — use tty2 instead.
-- Path constants in `probe/*.py` point at the original sandbox layout
-  (`/home/z/projects/draft-6ba6930a-514d-4102-8ecb-6db7eb9c8fdb`, `/tmp/openorbis`) —
+- Path constants in `probe/*.py` point at the original sandbox layout —
   adjust before reuse.
 
 ## 8. What NOT to do
 No commercial/retail games, no PSN sign-in, no firmware dumps, no bypassing security
 boundaries. Keep the ISO read-only (`-cdrom`). Keep `hostfwd` bound to `127.0.0.1` only —
-port 4040 is a remote-control surface for the VM.
+port 4040 is a remote-control surface for the VM. Do not "fix" the proxy bug by
+backslash-doubling the bridge template (it corrupts the bridge JS — use the function
+replacement in `patch/`). Do not bundle or publish the wizard-complete profile tree or
+any pairing token/PIN (per-boot state; keep local). Retail-game link databases (e.g.
+ps4-games-database) contain no homebrew/test candidates — see GAME-TEST.md; nothing
+from them may be downloaded under this doctrine.

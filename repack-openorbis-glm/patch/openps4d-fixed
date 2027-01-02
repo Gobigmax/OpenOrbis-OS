@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+# OpenOrbis-OS v1.0.6 browser-proxy hotfix (RAM-only overlay patch, reversible:
+# the init-bottom hook backs the original entry script up to
+# /opt/ps4os/host/openps4d.orig before overwriting it in the live root).
+#
+# Bug: OpenOrbisDaemon.browser_proxy_handler passes a replacement TEMPLATE
+# containing the injected <script ... data-origin-url="{url}">bridge</script>
+# string to re.sub; Python's template parser rejects the bridge's own \x22
+# escapes -> re.error "bad escape \x" -> every proxied URL fails.
+# Fix: wrap re.sub/re.subn — first attempt unchanged (passthrough); on
+# re.error, rebuild the template as a callable that expands ONLY valid
+# group references (\1..\99, \g<name>) and inserts every other backslash
+# sequence (the bridge's \x22 etc.) as literal text.
+import re as _re
+
+_orig_sub = _re.sub
+_orig_subn = _re.subn
+_grp_pat = _re.compile(r'\\(\d{1,2}|g<[A-Za-z_][A-Za-z0-9_]*>)')
+
+
+def _expand_template(template):
+    parts = []
+    idx = 0
+    for m in _grp_pat.finditer(template):
+        parts.append(('lit', template[idx:m.start()]))
+        parts.append(('grp', m.group(1)))
+        idx = m.end()
+    parts.append(('lit', template[idx:]))
+
+    def _repl(m):
+        out = []
+        for kind, val in parts:
+            if kind == 'lit':
+                out.append(val)
+            else:
+                try:
+                    if val.startswith('g<'):
+                        out.append(m.group(val[2:-1]) or '')
+                    else:
+                        out.append(m.group(int(val)) or '')
+                except Exception:
+                    out.append('\\' + val)  # not a real group ref: literal
+        return ''.join(out)
+    return _repl
+
+
+def _literal_on_bad_escape(orig):
+    def _sub_safe(pattern, repl, string, count=0, flags=0):
+        try:
+            return orig(pattern, repl, string, count, flags)
+        except _re.error:
+            if callable(repl):
+                raise
+            return orig(pattern, _expand_template(repl), string, count, flags)
+    return _sub_safe
+
+
+_re.sub = _literal_on_bad_escape(_orig_sub)
+_re.subn = _literal_on_bad_escape(_orig_subn)
+
+import sys
+sys.path.insert(0, '/opt/ps4os/host')
+import openps4d
+openps4d.main()

@@ -1,0 +1,5 @@
+# non-blocking probe benchmark (patched daemon_ctl.py, 2027-01-02)
+healthy 127.0.0.1:4040: 33, 23, 31, 31, 27 ms (5 rounds)
+dead 127.0.0.1:4041: 3 ms clean Connection-refused x5 (no hang)
+watchdog: --deadline 3 status against dead port: total wall 53 ms, exit 0 with ERROR message
+paced watchdog interaction: first run aborted paced at 30 s (by design); fixed by lifting paced deadline to max_wait+45 s

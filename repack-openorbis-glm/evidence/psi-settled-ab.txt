@@ -1,0 +1,28 @@
+Settled-state MJPEG ON/OFF A/B — first live boot 2027-01-02, same exfil channel as
+psi-exfil-mjpeg-ab.txt (tty2 -> /dev/tcp/10.0.2.2/9999), read ~8+ min after the
+early-saturation phase had passed. Raw guest reads (verbatim):
+
+===== 16:17:52 from 127.0.0.1 =====        [A: settled BASELINE, stream off]
+some avg10=36.69 avg60=37.20 avg300=42.30 total=1056456420
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+===== 16:19:37 from 127.0.0.1 =====        [B: one MJPEG stream client, 90 s window]
+some avg10=63.87 avg60=57.29 avg300=47.46 total=1119034754
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+===== 16:21:10 from 127.0.0.1 =====        [C: stream OFF, recovery]
+some avg10=46.20 avg60=52.60 avg300=48.09 total=1165108601
+full avg10=0.00 avg60=0.00 avg300=0.00 total=0
+
+delta (B - A) = 63.87 - 36.69 = +27.18 PSI points (some, avg10)
+
+Stream throughput in the settled ON window: 104 frames / 90 s = 1.16 fps, 487,760 bytes
+(consistent with the early-phase window's 116 frames / 100 s = 1.16 fps in
+mjpeg-fps.txt — nominal rate holds under congestion).
+
+Host QEMU utime samples around the A/B (/proc/<pid>/stat, 100 ticks/s):
+1798877890 utime=315103
+1798878033 utime=341608      -> delta 26505 ticks / 143 s = 1.85 vCPU
+1798878079 utime=350093     -> delta  8485 ticks /  46 s = 1.84 vCPU
+(both host threads pinned in every window — the guest is CPU-bound regardless of
+stream state; the stream's cost shows up as *guest PSI*, not host CPU change)
